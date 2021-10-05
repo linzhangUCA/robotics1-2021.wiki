@@ -1,32 +1,32 @@
 **Follow this guide if you want to install ROS Noetic on [Raspberry Pi OS](https://www.raspberrypi.org/software/)**
 
-# Prerequisites
-### 1. Setup `source.list`
+# 1. Prerequisites
+### 1.1. Setup `source.list`
 Add official ROS Noetic repo
 ```sh
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 ```
 
-### 2. Setup ROS Key
+### 1.2. Setup ROS Key
 ROS key is not specific to Noetic but for all ROS distros. We will download the key from Ubuntu’s keyserver (`keyserver.ubuntu.com`) into the trusted set of keys:
 ```sh
 sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
 ```
 
-### 3. Install Build Dependencies
+### 1.3. Install Build Dependencies
 ```sh
 sudo apt update
 sudo apt install python3-rosdep python3-rosinstall-generator python3-vcstool build-essential
 ```
 
-### 4. Initialize `rosdep`
+### 1.4. Initialize `rosdep`
 ```sh
 sudo rosdep init
 rosdep update
 ```
 
-# Installation
-### 1. Prepare Core Packages and Dependencies
+# 2. Installation
+### 2.1. Prepare Core Packages and Dependencies
 We need a workspace to build the core packages of ROS
 ```sh
 mkdir -p ~/ros_catkin_ws/src
@@ -43,7 +43,7 @@ Resolve dependent packages using `rosdep`
 rosdep install --from-paths ./src --ignore-packages-from-source --rosdistro noetic -y
 ```
 
-### 2. Setup Swap
+### 2.2. Setup Swap
 Before continue, it is recommenced to increase the swap space, which is used when the physical memory space on Raspberry Pi is used up.
 First, turn off swap
 ```sh
@@ -61,13 +61,13 @@ sudo dphys-swapfile setup
 sudo dphys-swapfile swapon
 ```
  
-### 3. Build ROS Noetic from Source
+### 2.3. Build ROS Noetic from Source
 ```sh
 sudo src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release --install-space /opt/ros/noetic -j1 -DPYTHON_EXECUTABLE=/usr/bin/python3
 ```
 Above command and options will install ROS Noetic without generating debug symbols (-DCMAKE_BUILD_TYPE=Release). ROS Noetic will be installed to `/opt/ros/noetic` (--install-space /opt/ros/noetic). The installation will use only 1 core (-j1). And we specify Python3 as the python executable (-DPYTHON_EXECUTABLE=/usr/bin/python3).
 
-# Verify
+# 3. Verify
 Setup environment for ROS, better add the source script in the bash file to automatically enable ROS whenever you bring up a new terminal.
 ```sh
 echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
