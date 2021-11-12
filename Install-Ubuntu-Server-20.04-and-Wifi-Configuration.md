@@ -25,7 +25,7 @@ network:
             gateway4: 192.168.0.1 
             nameservers:
                 search: [server1, server2]  # you name them
-                addresses: [10.252.49.25, 10.252.49.27]  #  you need these to connect to the internet
+                addresses: [161.31.28.25, 161.31.28.27]  #  you need these to connect to the internet
             optional: true
             access-points:
                 "WIFI-NAME-HERE":
