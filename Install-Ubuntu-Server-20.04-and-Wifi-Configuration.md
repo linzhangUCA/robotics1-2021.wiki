@@ -3,7 +3,7 @@ Fire up [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your lap
 
 # Config WiFi Network
 Edit netplan configuration file: `sudo nano /etc/netplan/50-cloud-init.yaml`. We'll make change to connect to Wifi, set static IP address, as well as config DNS server. Refer to following example:
-```bash
+```yaml
 # This file is generated from information provided by the datasource.  Changes
 # to it will not persist across an instance reboot.  To disable cloud-init's
 # network configuration capabilities, write a file
@@ -17,7 +17,7 @@ network:
     version: 2
     wifis:
         wlan0:
-            addresses:
+            addresses:  # static ip
                 - 192.168.0.2/24  # set last digit to a number between 2 and 200
             gateway4: 192.168.0.1 
             nameservers:
@@ -28,3 +28,4 @@ network:
                 "WIFI-NAME-HERE":
                     password: "PASSWORD-HERE"
 ```  
+Don't forget `sudo netplan apply` to activate your connection. You can enter `ip a` in your terminal to verify it. Make sure your static ip appears under the `wlan0` segment. Of course, `sudo apt update` or `ping google.com` will tell you if you have internet access.
