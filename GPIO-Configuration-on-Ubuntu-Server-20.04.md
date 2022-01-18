@@ -12,6 +12,7 @@ Create rule file: `sudo nano /etc/udev/rules.d/90-gpio-spi.rules`. Write followi
 KERNEL=="gpiomem", OWNER="root", GROUP="gpio" 
 KERNEL=="spidev0.0", OWNER="root", GROUP="spi" 
 KERNEL=="spidev0.1", OWNER="root", GROUP="spi"
+KERNEL=="ttyUSB*", MODE="0666"
 ```
 > `Ctrl-x`, `Enter`, `Ctrl-o` to save and exit.
 
